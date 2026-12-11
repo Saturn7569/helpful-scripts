@@ -3,7 +3,7 @@
 # === SIMPLE C MAKEFILE ===
 #
 # SOURCE - https://github.com/Saturn7569/helpful-scripts/
-# VERSION - 0.1.1
+# VERSION - 0.1.2
 # AUTHOR - Saturn7569
 #
 # == NOTE ==
@@ -11,6 +11,9 @@
 # 	clean rule uses POSIX commands and will not work on windows
 #
 #
+
+# Name your executable
+EXE=template
 
 # Put all your C files here
 CFILES=$(wildcard src/*.c)
@@ -33,25 +36,22 @@ CCFLAGS_RELEASE=-DRELEASE -O2
 LDFLAGS_DEBUG=
 LDFLAGS_RELEASE=
 
-# Name your executable
-EXE=namehere
-
-.PHONY: all debug release clean
+.PHONY: all link debug release clean
 
 # The all rule compiles debug by default
 all: debug
 
-debug: CCFLAGS += $(CCFLAGS_DEBUG)
-debug: LDFLAGS += $(LDFLAGS_DEBUG)
-debug: $(OFILES)
+link: $(OFILES)
 	@echo " [LD] $(EXE)"
 	@$(LD) -o $(EXE) $(OFILES) $(LDFLAGS)
 
+debug: CCFLAGS += $(CCFLAGS_DEBUG)
+debug: LDFLAGS += $(LDFLAGS_DEBUG)
+debug: link
+
 release: CCFLAGS += $(CCFLAGS_RELEASE)
 release: LDFLAGS += $(LDFLAGS_RELEASE)
-release: $(OFILES)
-	@echo " [LD] $(EXE)"
-	@$(LD) -o $(EXE) $(OFILES) $(LDFLAGS)
+release: link
 
 clean:
 	@echo " [RM] $(EXE)"
