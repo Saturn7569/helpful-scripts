@@ -3,7 +3,7 @@
 # === SIMPLE C MAKEFILE ===
 #
 # SOURCE - https://github.com/Saturn7569/helpful-scripts/
-# VERSION - 0.1.0
+# VERSION - 0.1.1
 # AUTHOR - Saturn7569
 #
 # == NOTE ==
@@ -45,13 +45,13 @@ debug: CCFLAGS += $(CCFLAGS_DEBUG)
 debug: LDFLAGS += $(LDFLAGS_DEBUG)
 debug: $(OFILES)
 	@echo " [LD] $(EXE)"
-	@$(CC) -o $(EXE) $(OFILES) $(LDFLAGS)
+	@$(LD) -o $(EXE) $(OFILES) $(LDFLAGS)
 
 release: CCFLAGS += $(CCFLAGS_RELEASE)
 release: LDFLAGS += $(LDFLAGS_RELEASE)
 release: $(OFILES)
 	@echo " [LD] $(EXE)"
-	@$(CC) -o $(EXE) $(OFILES) $(LDFLAGS)
+	@$(LD) -o $(EXE) $(OFILES) $(LDFLAGS)
 
 clean:
 	@echo " [RM] $(EXE)"
