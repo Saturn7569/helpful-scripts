@@ -3,7 +3,7 @@
 # === SIMPLE C MAKEFILE ===
 #
 # SOURCE - https://github.com/Saturn7569/helpful-scripts/
-# VERSION - 0.1.2
+# VERSION - 0.1.3
 # AUTHOR - Saturn7569
 #
 # == NOTE ==
@@ -26,8 +26,11 @@ OFILES=$(CFILES:.c=.o)
 CC=gcc
 LD=gcc
 
+# Which standard do you want to use?
+CC_STD=c99
+
 # Flags for the compiler
-CCFLAGS=-Wall -Wextra
+CCFLAGS=-std=$(CC_STD) -Wall -Wextra
 LDFLAGS=
 
 CCFLAGS_DEBUG=-DDEBUG
